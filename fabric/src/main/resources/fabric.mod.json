@@ -20,6 +20,9 @@
       "net.aniby.hybrid.backpack.HybridBackpackMod"
     ]
   },
+  "mixins": [
+    "hybridbackpack.mixins.json"
+  ],
   "depends": {
     "fabricloader": "${fabric_loader_dependency}",
     "fabric": "*",

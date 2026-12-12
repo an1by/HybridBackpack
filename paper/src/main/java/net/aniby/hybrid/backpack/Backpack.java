@@ -27,13 +27,22 @@ public class Backpack {
     final File configurationFile;
     @Setter
     List<ItemStack> items;
-    final int size = 16;
+    int size;
 
     public Backpack(Component name, String identifier) {
         this.name = name;
         this.identifier = identifier;
         Path worldPath = Bukkit.getWorlds().getFirst().getWorldFolder().toPath();
         this.configurationFile = worldPath.resolve("hybrid/backpacks/" + identifier + ".yml").toFile();
+        this.size = 16;
+    }
+
+    public Backpack(Component name, String identifier, int size) {
+        this.name = name;
+        this.identifier = identifier;
+        Path worldPath = Bukkit.getWorlds().getFirst().getWorldFolder().toPath();
+        this.configurationFile = worldPath.resolve("hybrid/backpacks/" + identifier + ".yml").toFile();
+        this.size = size;
     }
 
     public void load() throws IOException {
@@ -42,6 +51,7 @@ public class Backpack {
                     this.configurationFile
             );
             this.items = (List<ItemStack>) configuration.getList("items");
+            this.size = configuration.getInt("size");
         } else {
             this.items = Collections.nCopies(this.size, ItemStack.empty());
             this.save();
@@ -50,6 +60,7 @@ public class Backpack {
 
     public void save() throws IOException {
         FileConfiguration configuration = new YamlConfiguration();
+        configuration.set("size", this.size);
         configuration.set("items", this.items);
         configuration.save(configurationFile);
     }
